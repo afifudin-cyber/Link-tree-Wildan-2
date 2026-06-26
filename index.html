@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mie Hompimpa - Linktree & Menu</title>
+    <!-- Menggunakan Font Poppins agar terkesan modern dan rapi -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Menggunakan Font Awesome untuk ikon tombol dan cabai transparan -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            /* Warna latar belakang gradasi dinamis: Hitam, Merah Pekat, ke Orange Membakar */
+            background: linear-gradient(135deg, #050000 0%, #7f0000 50%, #d35400 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #fff;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* --- Dekorasi Cabai Transparan Melayang (Spicy Ambience) --- */
+        .bg-chili {
+            position: absolute;
+            color: rgba(255, 78, 80, 0.12); /* Efek transparan tipis */
+            font-size: 140px;
+            pointer-events: none; /* Supaya tidak mengganggu klik user */
+            z-index: 1;
+            filter: blur(1px);
+        }
+        .chili-left-top {
+            top: 5%;
+            left: -30px;
+            transform: rotate(25deg);
+        }
+        .chili-right-bottom {
+            bottom: 8%;
+            right: -40px;
+            transform: rotate(-35deg) scaleX(-1);
+            font-size: 160px;
+        }
+        .chili-left-mid {
+            top: 50%;
+            left: -60px;
+            transform: rotate(-15deg);
+            font-size: 100px;
+            opacity: 0.7;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            z-index: 2; /* Di atas elemen cabai background */
+        }
+
+        /* --- Bagian Atas / Header Logo & Judul --- */
+        .header {
+            margin-bottom: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: default;
+        }
+
+        /* Animasi Logo Utama Berdenyut Lembut */
+        .logo {
+            width: 120px;
+            height: auto;
+            margin-bottom: 12px;
+            filter: drop-shadow(0px 4px 10px rgba(0, 0, 0, 0.4));
+            animation: logoPulse 3s infinite ease-in-out;
+            transition: transform 0.4s ease;
+        }
+
+        .header:hover .logo {
+            transform: scale(1.1) rotate(3deg);
+        }
+
+        /* --- ANIMASI LOGO MANGKOK BUKA TUTUP --- */
+        .logo-placeholder-animated {
+            width: 120px;
+            height: 120px;
+            background-color: #fff2d5;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+            box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.4);
+            border: 3px solid #fca311;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s ease;
+        }
+
+        .header:hover .logo-placeholder-animated {
+            transform: scale(1.1);
+            border-color: #ffffff;
+            box-shadow: 0px 8px 20px rgba(255, 78, 80, 0.5);
+        }
+
+        .svg-bowl-container {
+            width: 80px;
+            height: 80px;
+            position: relative;
+            top: 5px;
+        }
+
+        .svg-lid {
+            transform-origin: center bottom;
+            animation: openLid 4s infinite ease-in-out;
+        }
+
+        .svg-noodles {
+            transform-origin: center bottom;
+            animation: showNoodles 4s infinite ease-in-out;
+        }
+
+        .svg-steam {
+            transform-origin: center bottom;
+            animation: steamRise 4s infinite ease-in-out;
+        }
+
+        @keyframes openLid {
+            0%, 15%, 100% { transform: translateY(0) rotate(0deg); }
+            35%, 80% { transform: translateY(-22px) rotate(-15deg); }
+        }
+
+        @keyframes showNoodles {
+            0%, 15%, 100% { transform: translateY(10px) scaleY(0); opacity: 0; }
+            35%, 80% { transform: translateY(0) scaleY(1); opacity: 1; }
+        }
+
+        @keyframes steamRise {
+            0%, 25%, 95%, 100% { opacity: 0; transform: translateY(5px); }
+            45%, 75% { opacity: 0.8; transform: translateY(-5px); }
+        }
+
+        /* ========================================================
+           ✨ ANIMASI BARU: TULISAN "MIE HOMPIMPA" MEMBARA (3D EFFECT) ✨
+           ======================================================== */
+        .brand-title {
+            font-size: 34px;
+            font-weight: 800; /* Super Bold */
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            position: relative;
+            
+            /* Warna teks efek gradasi Gradasi Kuning Emas ke Orange Api */
+            background: linear-gradient(to bottom, #fff2d5 0%, #fca311 50%, #ff4e50 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            
+            /* Bayangan teks berlapis memberikan efek 3D & Glow yang berdenyut */
+            filter: drop-shadow(2px 4px 0px rgba(0,0,0,0.6));
+            animation: spicyTextGlow 2s infinite alternate ease-in-out;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Efek Interaktif: Saat judul disentuh/di-hover, tulisan akan membesar melenting */
+        .header:hover .brand-title {
+            transform: scale(1.06);
+        }
+
+        /* Keyframe efek pendaran api di belakang tulisan */
+        @keyframes spicyTextGlow {
+            0% {
+                filter: drop-shadow(2px 3px 0px rgba(0,0,0,0.7)) 
+                        drop-shadow(0px 0px 8px rgba(252, 163, 17, 0.5));
+            }
+            100% {
+                filter: drop-shadow(2px 3px 0px rgba(0,0,0,0.7)) 
+                        drop-shadow(0px 0px 18px rgba(255, 78, 80, 0.9));
+            }
+        }
+        /* ======================================================== */
+
+        .tagline {
+            background-color: #fff2d5;
+            color: #b71c1c;
+            display: inline-block;
+            padding: 5px 15px;
+            font-weight: 700;
+            font-size: 11px;
+            text-transform: uppercase;
+            border-radius: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Bagian Wadah Tombol Tautan */
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* Tombol Utama Berwarna Merah-Orange dengan Animasi Kelap-Kelip */
+        .link-card {
+            background: linear-gradient(45deg, #d32f2f, #ef6c00);
+            color: #ffffff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            position: relative;
+            animation: fireGlow 2.5s infinite alternate;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.3s, border-color 0.3s;
+        }
+
+        .link-card:hover {
+            transform: scale(1.04);
+            filter: brightness(1.15);
+            border-color: #ffffff;
+        }
+
+        .left-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .icon-wrapper {
+            background-color: #ffffff;
+            color: #d32f2f;
+            width: 38px;
+            height: 38px;
+            border-radius: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        .link-card:hover .icon-wrapper {
+            transform: rotate(-10deg) scale(1.1);
+        }
+
+        .arrow-icon {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            width: 28px;
+            height: 28px;
+            border-radius: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 12px;
+            transition: transform 0.3s ease, background-color 0.3s;
+        }
+
+        .link-card:hover .arrow-icon {
+            background-color: #ffffff;
+            color: #d32f2f;
+        }
+
+        /* Blok Konten Accordion Premium */
+        .collapse-board {
+            max-height: 0;
+            overflow: hidden;
+            background-color: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 25px;
+            padding: 0 20px;
+            text-align: left;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0);
+            backdrop-filter: blur(10px);
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s ease, margin 0.3s ease, border-color 0.3s;
+        }
+
+        .collapse-board.active {
+            max-height: 1200px;
+            padding: 22px;
+            margin-top: -5px;
+            margin-bottom: 5px;
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Judul Kategori Menu */
+        .menu-section-title {
+            font-size: 14px;
+            color: #ffb74d;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .menu-section-title:not(:first-child) {
+            margin-top: 24px;
+        }
+
+        /* Item Menu Kartu */
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            padding: 10px 14px;
+            border-radius: 14px;
+            margin-bottom: 8px;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .menu-item:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateX(3px);
+        }
+
+        .menu-name-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .menu-item .name {
+            font-weight: 500;
+            color: #ffffff;
+            font-size: 14px;
+        }
+
+        .badge-popular {
+            background: linear-gradient(45deg, #ff4e50, #f9d423);
+            color: #fff;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            box-shadow: 0 2px 5px rgba(255, 78, 80, 0.4);
+            animation: pulseBadge 1.5s infinite alternate;
+        }
+
+        .menu-item .price {
+            font-weight: 600;
+            font-size: 13px;
+            color: #432313;
+            background-color: #fff2d5;
+            padding: 4px 10px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Styling List Langkah Pemesanan */
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 14px;
+            color: #ffe0b2;
+            line-height: 1.5;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px;
+            border-radius: 14px;
+        }
+
+        .step-item span {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        /* --- Sisa Blok Animasi Umum --- */
+        @keyframes logoPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fireGlow {
+            0% { box-shadow: 0 4px 10px rgba(211, 47, 47, 0.5), 0 0 0 0 rgba(239, 108, 0, 0.4); }
+            100% { box-shadow: 0 6px 20px rgba(211, 47, 47, 0.8), 0 0 15px 6px rgba(239, 108, 0, 0.6); }
+        }
+
+        @keyframes pulseBadge {
+            from { transform: scale(1); opacity: 0.9; }
+            to { transform: scale(1.05); opacity: 1; }
+        }
+
+        .footer {
+            margin-top: 40px;
+            font-size: 12px;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Elemen Cabai Transparan Di Background -->
+    <div class="bg-chili chili-left-top"><i class="fa-solid fa-pepper-hot"></i></div>
+    <div class="bg-chili chili-left-mid"><i class="fa-solid fa-pepper-hot"></i></div>
+    <div class="bg-chili chili-right-bottom"><i class="fa-solid fa-pepper-hot"></i></div>
+
+    <div class="container">
+        <!-- 1. Bagian Header: Logo & Judul Membara -->
+        <div class="header">
+            <!-- Logo Utama Berupa File -->
+            <img src="logo.png" alt="Mie Hompimpa Logo" class="logo" id="main-logo" onerror="handleLogoError()">
+            
+            <!-- Logo Cadangan Interaktif Murni SVG -->
+            <div class="logo-placeholder-animated" id="logo-fallback" style="display: none;">
+                <svg class="svg-bowl-container" viewBox="0 0 100 100">
+                    <!-- Uap Panas -->
+                    <g class="svg-steam" stroke="#ef6c00" stroke-width="3" stroke-linecap="round" fill="none">
+                        <path d="M 40,25 Q 43,15 38,8" />
+                        <path d="M 50,23 Q 54,12 48,6" />
+                        <path d="M 60,25 Q 63,16 58,9" />
+                    </g>
+                    
+                    <!-- Mie Kuning Lebat -->
+                    <g class="svg-noodles" fill="none" stroke="#fca311" stroke-width="4" stroke-linecap="round">
+                        <path d="M 32,48 Q 40,35 50,48 Q 60,35 68,48" />
+                        <path d="M 35,52 Q 43,41 50,52 Q 57,41 65,52" />
+                        <path d="M 38,55 Q 45,46 51,55 Q 56,46 62,55" />
+                    </g>
+
+                    <!-- Badan Mangkok Merah -->
+                    <path class="svg-bowl-body" d="M 25,48 C 25,75 75,75 75,48 Z" fill="#b71c1c" />
+                    <!-- Kaki bawah mangkok -->
+                    <path d="M 40,71 L 60,71 L 57,76 L 43,76 Z" fill="#7f0000" />
+                    
+                    <!-- Tutup Mangkok dengan Pegangan -->
+                    <g class="svg-lid">
+                        <path d="M 45,43 L 55,43 L 53,39 L 47,39 Z" fill="#d32f2f" />
+                        <path d="M 23,46 C 23,38 77,38 77,46 Z" fill="#b71c1c" stroke="#fca311" stroke-width="1.5" />
+                    </g>
+                </svg>
+            </div>
+            
+            <!-- ✨ Kelas Baru: brand-title untuk Efek Tulisan Menarik ✨ -->
+            <h1 class="brand-title">Mie Hompimpa</h1>
+            <div class="tagline">Spesialis Mie dan Pangsit Level</div>
+        </div>
+
+        <!-- 2. Bagian Wadah Tombol Utama -->
+        <div class="links-container">
+            
+            <!-- Tombol 1: DAFTAR MENU -->
+            <div class="link-card" onclick="toggleSection('menu-details', 'menu-arrow')">
+                <div class="left-content">
+                    <div class="icon-wrapper" style="color: #d32f2f;">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <span>DAFTAR MENU</span>
+                </div>
+                <div class="arrow-icon" id="menu-arrow"><i class="fa-solid fa-chevron-down"></i></div>
+            </div>
+
+            <!-- Isi Konten Daftar Menu -->
+            <div class="collapse-board" id="menu-details">
+                <div class="menu-section-title"><i class="fa-solid fa-bowl-rice"></i> Menu Utama</div>
+                <div class="menu-item">
+                    <div class="menu-name-wrapper">
+                        <span class="name">Mie (Level 1–3)</span>
+                        <span class="badge-popular">Best</span>
+                    </div>
+                    <span class="price">Rp 7.500</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-name-wrapper">
+                        <span class="name">Pangsit Kuah (Level 1–3)</span>
+                    </div>
+                    <span class="price">Rp 7.500</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-name-wrapper">
+                        <span class="name">Pangsit Goreng</span>
+                        <span class="badge-popular">Populer</span>
+                    </div>
+                    <span class="price">Rp 8.500</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-name-wrapper">
+                        <span class="name">Pangsit Mentai</span>
+                    </div>
+                    <span class="price">Rp 10.000</span>
+                </div>
+
+                <div class="menu-section-title"><i class="fa-solid fa-pepper-hot"></i> Tambahan Level Pedas</div>
+                <div class="menu-item">
+                    <div class="menu-name-wrapper">
+                        <span class="name">Level 4–5</span>
+                    </div>
+                    <span class="price">+ Rp 500</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-name-wrapper">
+                        <span class="name">Level 6 ke atas</span>
+                    </div>
+                    <span class="price">+ Rp 1.000</span>
+                </div>
+
+                <div class="menu-section-title"><i class="fa-solid fa-circle-plus"></i> Topping Tambahan</div>
+                <div class="menu-item">
+                    <div class="menu-name-wrapper">
+                        <span class="name">Bakso Jumbo</span>
+                    </div>
+                    <span class="price">Rp 4.000</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-name-wrapper">
+                        <span class="name">Bakso Kecil</span>
+                    </div>
+                    <span class="price">Rp 1.000</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-name-wrapper">
+                        <span class="name">Pangsit (1 pcs)</span>
+                    </div>
+                    <span class="price">Rp 1.500</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-name-wrapper">
+                        <span class="name">Sosis Jumbo</span>
+                    </div>
+                    <span class="price">Rp 5.000</span>
+                </div>
+            </div>
+
+            <!-- Tombol 2: CARA PEMESANAN -->
+            <div class="link-card" onclick="toggleSection('order-steps', 'steps-arrow')">
+                <div class="left-content">
+                    <div class="icon-wrapper" style="color: #ef6c00;">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+                    <span>CARA PEMESANAN</span>
+                </div>
+                <div class="arrow-icon" id="steps-arrow"><i class="fa-solid fa-chevron-down"></i></div>
+            </div>
+
+            <!-- Isi Konten Langkah Pemesanan -->
+            <div class="collapse-board" id="order-steps">
+                <div class="menu-section-title"><i class="fa-solid fa-clipboard-list"></i> Langkah Mudah Memesan</div>
+                <div class="steps-container">
+                    <div class="step-item">
+                        <div>1️⃣</div>
+                        <div><span>Pilih menu</span> yang ingin dipesan.</div>
+                    </div>
+                    <div class="step-item">
+                        <div>2️⃣</div>
+                        <div><span>Tentukan level</span> pedas dan topping.</div>
+                    </div>
+                    <div class="step-item">
+                        <div>3️⃣</div>
+                        <div><span>Kirim pesanan</span> melalui WhatsApp (Klik tombol WhatsApp di bawah).</div>
+                    </div>
+                    <div class="step-item">
+                        <div>4️⃣</div>
+                        <div><span>Tunggu Pesanan</span> sampai Tiba Ditempat.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tombol 3: WhatsApp -->
+            <a href="https://wa.me/NOMOR_WHATSAPP_KAMU" class="link-card" target="_blank">
+                <div class="left-content">
+                    <div class="icon-wrapper" style="color: #25d366;">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <span>WHATSAPP</span>
+                </div>
+                <div class="arrow-icon"><i class="fa-solid fa-chevron-right"></i></div>
+            </a>
+
+            <!-- Tombol 4: Lokasi Google Maps -->
+            <a href="https://maps.app.goo.gl/REKiNEsuBvosg68P8" class="link-card" target="_blank">
+                <div class="left-content">
+                    <div class="icon-wrapper" style="color: #e53935;">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <span>LOKASI KAMI</span>
+                </div>
+                <div class="arrow-icon"><i class="fa-solid fa-chevron-right"></i></div>
+            </a>
+
+        </div>
+
+        <!-- 3. Bagian Footer -->
+        <div class="footer">
+            <p>© 2026 Mie Hompimpa. All Rights Reserved.</p>
+        </div>
+    </div>
+
+    <!-- Script manajemen buka/tutup accordion & deteksi logo lokal -->
+    <script>
+        function toggleSection(sectionId, arrowId) {
+            const section = document.getElementById(sectionId);
+            const arrow = document.getElementById(arrowId);
+            
+            section.classList.toggle('active');
+            
+            if (section.classList.contains('active')) {
+                arrow.style.transform = 'rotate(180deg)';
+            } else {
+                arrow.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Fungsi otomatis beralih ke logo interaktif jika gambar file logo.png tidak ada
+        function handleLogoError() {
+            document.getElementById('main-logo').style.display = 'none';
+            document.getElementById('logo-fallback').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
